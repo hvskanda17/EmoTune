@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - EmoTune</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Login to EmoTune</h2>
+            <form method="POST" action="/login">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="auth-switch">
+                Don't have an account? <a href="/signup">Sign up</a>
+            </p>
+        </div>
+    </div>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    const message = params.get('message');
+
+    if (error === 'invalid') {
+        alert("Invalid email or password!");
+    } else if (error === 'empty') {
+        alert("All fields are required!");
+    } else if (error === 'mismatch') {
+        alert("Passwords do not match!");
+    } else if (error === 'exists') {
+        alert("Username or email already exists!");
+    } else if (message === 'signup_success') {
+        alert("Signup successful! Please login.");
+    }
+</script>
+</body>
+</html>

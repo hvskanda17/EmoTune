@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoTune - Your Dashboard</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <div class="logo">EmoTune</div>
+        <nav>
+            <a href="#">Saved Songs</a>
+            <a href="#">Saved Quotes</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>How are you feeling today?</h2>
+
+            <!-- Existing manual buttons -->
+            <div class="emotion-grid">
+                <button class="emotion-btn" data-emotion="Happy">Happy</button>
+                <button class="emotion-btn" data-emotion="Sad">Sad</button>
+                <button class="emotion-btn" data-emotion="Motivated">Motivated</button>
+                <button class="emotion-btn" data-emotion="Relaxed">Relaxed</button>
+                <button class="emotion-btn" data-emotion="Angry">Angry</button>
+            </div>
+
+            <!-- 🚀 Detect via camera (browser) -->
+            <div class="detect-section">
+                <button id="detectEmotionBtn">🎥 Detect Emotion</button>
+                <button id="startLiveBtn">▶ Start Live</button>
+                <button id="stopLiveBtn" disabled>⏹ Stop</button>
+                <p id="detectedEmotion" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+
+            <!-- Live preview & hidden canvas for capture -->
+            <video id="camPreview" autoplay playsinline style="width:320px;height:240px;border-radius:8px;display:block;margin-top:10px;"></video>
+            <canvas id="camCanvas" width="320" height="240" style="display:none;"></canvas>
+        </section>
+
+        <section class="content-section">
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" data-type="songs">Songs</button>
+                <button class="toggle-btn" data-type="quotes">Quotes</button>
+            </div>
+
+            <div id="recommendation-section" class="recommendation-list">
+                <!-- Recommendations will be injected here by JavaScript -->
+                <p class="placeholder">Select an emotion or use camera detection.</p>
+            </div>
+        </section>
+        <h2>Live Camera</h2>
+<!-- Live webcam stream -->
+<img id="camera-stream" src="/api/start_camera" width="400" />
+
+<button id="capture-emotion">Detect Emotion</button>
+<p id="emotion-result"></p>
+
+<script>
+document.getElementById("capture-emotion").addEventListener("click", async () => {
+    const res = await fetch("/api/face_emotion");
+    const data = await res.json();
+    document.getElementById("emotion-result").innerText =
+        "Detected emotion: " + data.detected_emotion;
+});
+</script>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

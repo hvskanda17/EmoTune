@@ -1,0 +1,9 @@
+tensorflow
+pandas
+numpy
+keras
+jupyter 
+notebook
+tqdm
+opencv.contrib-python
+scikit-learn
